@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobirov Behruz — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa6b2;--accent:#4f46e5;--glass:rgba(255,255,255,0.03);--radius:14px}
+    *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial}
+    body{margin:0;background:linear-gradient(180deg,#071029 0%, #081426 100%);color:#e6eef8;line-height:1.5}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    header{backdrop-filter: blur(6px);position:sticky;top:0;z-index:40}
+    .navbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .nav-brand{font-weight:700;font-size:20px}
+    .brand-dot{color:var(--accent)}
+    .nav-menu{list-style:none;display:flex;gap:14px;margin:0;padding:0}
+    .nav-menu a{color:var(--muted);text-decoration:none;font-weight:500;padding:8px;border-radius:8px}
+    .nav-menu a.active,.nav-menu a:hover{color:#fff;background:var(--glass)}
+    .nav-cta .cta-btn{background:var(--accent);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none}
+    .hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer}
+    .hamburger span{width:22px;height:2px;background:#e6eef8;display:block;border-radius:2px}
+
+    /* Home */
+    .home{padding:56px 0}
+    .home-content{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center}
+    .greeting{font-size:18px;margin-bottom:6px}
+    .hero-title{font-size:40px;margin:6px 0}
+    .accent{color:var(--accent)}
+    .hero-subtitle{font-size:18px;color:var(--muted);margin-bottom:18px}
+    .hero-desc{color:var(--muted);line-height:1.8;margin-bottom:16px;font-size:17px}
+    .hero-desc-enhanced{margin:24px 0;animation:fadeInUp 1s ease forwards}
+    .highlight-text{color:#fff;font-weight:600;background:linear-gradient(135deg,var(--accent),#7c3aed);padding:2px 8px;border-radius:6px;display:inline-block;margin:0 2px;box-shadow:0 2px 8px rgba(79,70,229,0.3);transition:all 0.3s ease}
+    .highlight-text:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(79,70,229,0.5)}
+    .tech-badges{display:flex;gap:12px;margin:20px 0;flex-wrap:wrap;animation:fadeInUp 1.2s ease forwards}
+    .tech-badge{background:linear-gradient(135deg,rgba(79,70,229,0.2),rgba(124,58,237,0.2));border:2px solid var(--accent);color:#fff;padding:10px 18px;border-radius:25px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:all 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);cursor:default;backdrop-filter:blur(10px)}
+    .tech-badge i{font-size:18px;color:var(--accent)}
+    .tech-badge:hover{transform:translateY(-5px) scale(1.05);box-shadow:0 8px 20px rgba(79,70,229,0.4);background:linear-gradient(135deg,var(--accent),#7c3aed)}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    .hero-stats{display:flex;gap:18px;margin:18px 0;flex-wrap:wrap}
+    .stat{background:var(--glass);padding:16px;border-radius:12px;text-align:center;transition:all 0.4s ease;border:1px solid rgba(79,70,229,0.2);flex:1;min-width:120px}
+    .stat:hover{transform:translateY(-5px);box-shadow:0 8px 20px rgba(79,70,229,0.4);border-color:var(--accent);background:linear-gradient(135deg,rgba(79,70,229,0.1),rgba(124,58,237,0.1))}
+    .stat-number{display:block;font-weight:900;font-size:28px;background:linear-gradient(135deg,var(--accent),#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px}
+    .stat-label{font-size:13px;color:var(--muted);font-weight:500}
+    .hero-actions{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap}
+    .hire-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:12px;border:0;cursor:pointer;font-weight:600;font-size:15px;transition:all 0.4s ease;position:relative;overflow:hidden}
+    .hire-btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(79,70,229,0.5)}
+    .hire-btn.primary{background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff}
+    .hire-btn.secondary{background:transparent;border:2px solid rgba(79,70,229,0.3);color:#fff}
+    .hire-btn.secondary:hover{border-color:var(--accent);background:rgba(79,70,229,0.1)}
+    .social-links{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+    .social-icon{width:48px;height:48px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:var(--glass);color:#fff;text-decoration:none;transition:all 0.3s ease;font-size:20px;border:1px solid rgba(79,70,229,0.2)}
+    .social-icon:hover{transform:translateY(-3px) scale(1.1);box-shadow:0 6px 15px rgba(79,70,229,0.5)}
+
+    .home-image .image-container{position:relative;border-radius:20px;overflow:hidden;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center}
+    .profile-image{width:260px;height:260px;object-fit:cover;border-radius:16px;border:3px solid rgba(255,255,255,0.04)}
+    .floating-card{position:absolute;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.04);display:flex;gap:8px;align-items:center;font-weight:600}
+    .card-1{top:18px;left:18px}
+    .card-2{bottom:20px;right:18px}
+    .card-3{top:28px;right:18px}
+
+    /* Sections */
+    .section{padding:48px 0}
+    .section-title{font-size:22px;margin-bottom:18px}
+    .about-content{display:grid;grid-template-columns:360px 1fr;gap:24px}
+    .about-img{width:100%;height:320px;object-fit:cover;border-radius:14px}
+    .experience-badge{position:absolute;right:12px;bottom:12px;background:var(--accent);padding:10px;border-radius:10px;text-align:center}
+    .about-highlights{display:flex;gap:16px;margin-top:16px}
+    .highlight{display:flex;gap:12px;align-items:center;background:var(--glass);padding:10px;border-radius:10px}
+
+    /* Skills */
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .skill-category{background:var(--card);padding:14px;border-radius:12px}
+    .skill-item{display:flex;align-items:center;gap:12px;margin:10px 0}
+    .skill-bar{background:rgba(255,255,255,0.04);height:8px;border-radius:20px;flex:1}
+    .skill-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--accent),#7c3aed)}
+
+    /* Services */
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .service-card{background:var(--card);padding:18px;border-radius:12px}
+    .service-features{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+    /* Projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .project-card{background:var(--card);border-radius:12px;overflow:hidden}
+    .project-image img{width:100%;height:160px;object-fit:cover}
+    .project-info{padding:12px}
+
+    /* Contact */
+    .contact-content{display:grid;grid-template-columns:360px 1fr;gap:20px}
+    .contact-item{display:flex;gap:12px;align-items:center;background:var(--glass);padding:12px;border-radius:10px}
+    .contact-form .form-group{position:relative;margin-bottom:14px}
+    .contact-form input,.contact-form textarea{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff}
+    .contact-form label{position:absolute;left:12px;top:10px;font-size:12px;color:var(--muted);pointer-events:none}
+    .submit-btn{background:var(--accent);padding:10px 14px;border-radius:10px;border:0;color:#fff;cursor:pointer}
+
+    footer{padding:20px 0;text-align:center;color:var(--muted)}
+
+    @media(max-width:980px){
+      .home-content{grid-template-columns:1fr}
+      .about-content,.contact-content{grid-template-columns:1fr}
+      .hamburger{display:flex}
+      .nav-menu{display:none}
+      .tech-badges{justify-content:center}
+      .tech-badge{font-size:12px;padding:8px 14px}
+      .hero-title{font-size:32px}
+      .hero-desc{font-size:15px}
+      .hero-stats{flex-direction:column;gap:12px}
+      .stat{min-width:100%}
+      .hero-actions{flex-direction:column;width:100%}
+      .hire-btn{width:100%;justify-content:center}
+      .social-icon{width:44px;height:44px;font-size:18px}
+      .stat-number{font-size:24px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar container">
+      <div class="nav-brand">MR.BEHRUZ<span class="brand-dot">.</span></div>
+      <ul class="nav-menu">
+        <li><a href="#home" class="nav-link active">Bosh sahifa</a></li>
+        <li><a href="#about" class="nav-link">Haqimda</a></li>
+        <li><a href="#skills" class="nav-link">Ko'nikmalar</a></li>
+        <li><a href="#service" class="nav-link">Xizmatlar</a></li>
+        <li><a href="#project" class="nav-link">Loyihalar</a></li>
+        <li><a href="#contact" class="nav-link">Aloqa</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#contact" class="cta-btn">Gaplashamiz</a>
+      </div>
+      <div class="hamburger" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="section home">
+      <div class="container">
+        <div class="home-content">
+          <div class="home-text">
+            <div class="greeting">👋 Assalomu alaykum!</div>
+            <h1 class="hero-title">Men <span class="accent">Sobirov Behruz Ilxmovich</span></h1>
+            <h2 class="hero-subtitle" id="rotating-profession">Web Dasturchi</h2>
+            <div class="hero-desc-enhanced">
+              <p class="hero-desc">Men Sobirov Behruz — tizimlarni chuqur tushunishni yoqtiradigan dasturchiman: <span class="highlight-text">past darajadagi mantiqiy sxemalardan</span> tortib <span class="highlight-text">yuqori darajadagi web-ilovalargacha</span>.</p>
+              <div class="tech-badges">
+                <span class="tech-badge"><i class="fab fa-java"></i> Java</span>
+                <span class="tech-badge"><i class="fas fa-code"></i> C</span>
+                <span class="tech-badge"><i class="fas fa-laptop-code"></i> Web Tech</span>
+              </div>
+              <p class="hero-desc">Maqsadim — <span class="highlight-text">samarali, ishonchli va kengaytiriladigan</span> dasturlar yaratish, <span class="highlight-text">mantiq va ijodkorlikni birlashtirish</span>.</p>
+            </div>
+            <div class="hero-stats">
+              <div class="stat"><span class="stat-number">30+</span><span class="stat-label">Tugatgan loyihalar</span></div>
+              <div class="stat"><span class="stat-number">2+</span><span class="stat-label">Yillik tajriba</span></div>
+              <div class="stat"><span class="stat-number">20+</span><span class="stat-label">Mamnun mijozlar</span></div>
+            </div>
+            <div class="hero-actions">
+              <button class="hire-btn primary" onclick="location.href='#contact'">
+                <span>Yollash</span>
+                <i class="fas fa-arrow-right"></i>
+              </button>
+              <a class="hire-btn secondary" href="#" download="Sobirov_Behruz_CV.pdf">
+                <i class="fas fa-download"></i>
+                <span>CVni yuklab olish</span>
+              </a>
+            </div>
+            <div class="social-links" aria-hidden="false">
+              <a href="https://t.me/cobratatef" class="social-icon whatsapp" aria-label="Telegram @cobratatef"><i class="fab fa-telegram-plane"></i></a>
+              <a href="www.linkedin.com/in/cobratatef" class="social-icon linkedin" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://github.com" class="social-icon github" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              <a href="https://instagram.com/cobratatef" class="social-icon instagram" aria-label="Instagram @cobratatef"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+          <div class="home-image">
+            <div class="image-container">
+              <img src="images/image.3.jpg" alt="Sobirov Behruz profil rasmi" class="profile-image">
+              <div class="floating-card card-1"><i class="fas fa-code"></i><span>Tozalangan kod</span></div>
+              <div class="floating-card card-2"><i class="fas fa-mobile-alt"></i><span>Responsiv</span></div>
+              <div class="floating-card card-3"><i class="fas fa-rocket"></i><span>Tez yuklanish</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="container">
+        <div class="about-content">
+          <div style="position:relative">
+            <img src="images/img2.jpg" alt="Men haqimda Sobirov" class="about-img">
+            <div class="experience-badge"><span class="badge-number">2+</span><br><small>Taj.</small></div>
+          </div>
+          <div class="about-text">
+            <h2 class="section-title">Men haqimda</h2>
+            <div class="about-description">
+              <style>
+                .adaptive-text {
+                  font-size: 20px;
+                  line-height: 1.8;
+                  max-width: 800px;
+                  transition: color 0.2s ease;
+                }
+                .about-enhanced {
+                  position: relative;
+                }
+                .about-paragraph {
+                  position: relative;
+                  margin: 30px 0;
+                  padding: 25px 25px 25px 70px;
+                  background: linear-gradient(135deg, rgba(79,70,229,0.05), rgba(124,58,237,0.05));
+                  border-left: 4px solid var(--accent);
+                  border-radius: 12px;
+                  opacity: 0;
+                  transition: all 0.6s ease;
+                  backdrop-filter: blur(10px);
+                }
+                .about-paragraph:hover {
+                  background: linear-gradient(135deg, rgba(79,70,229,0.1), rgba(124,58,237,0.1));
+                  transform: translateX(10px);
+                  box-shadow: 0 8px 25px rgba(79,70,229,0.3);
+                }
+                .slide-in-left {
+                  animation: slideInLeft 0.8s ease forwards;
+                }
+                .slide-in-right {
+                  animation: slideInRight 0.8s ease forwards;
+                }
+                .about-paragraph:nth-child(1) { animation-delay: 0.2s; }
+                .about-paragraph:nth-child(2) { animation-delay: 0.4s; }
+                .about-paragraph:nth-child(3) { animation-delay: 0.6s; }
+                .emoji-icon {
+                  font-size: 36px;
+                  position: absolute;
+                  left: 18px;
+                  top: 50%;
+                  transform: translateY(-50%);
+                  animation: bounce 2s infinite;
+                  filter: drop-shadow(0 4px 8px rgba(79,70,229,0.4));
+                }
+                .location-highlight {
+                  color: #fff;
+                  font-weight: 700;
+                  background: linear-gradient(135deg, #10b981, #059669);
+                  padding: 3px 10px;
+                  border-radius: 6px;
+                  box-shadow: 0 2px 8px rgba(16,185,129,0.4);
+                  transition: all 0.3s ease;
+                  display: inline-block;
+                }
+                .location-highlight:hover {
+                  transform: scale(1.05) rotate(-2deg);
+                  box-shadow: 0 4px 15px rgba(16,185,129,0.6);
+                }
+                .skill-highlight {
+                  color: #fff;
+                  font-weight: 600;
+                  background: linear-gradient(135deg, var(--accent), #7c3aed);
+                  padding: 3px 10px;
+                  border-radius: 6px;
+                  box-shadow: 0 2px 8px rgba(79,70,229,0.3);
+                  transition: all 0.3s ease;
+                  display: inline-block;
+                  margin: 2px;
+                }
+                .skill-highlight:hover {
+                  transform: translateY(-3px) scale(1.05);
+                  box-shadow: 0 6px 15px rgba(79,70,229,0.5);
+                }
+                .time-highlight {
+                  color: #fff;
+                  font-weight: 700;
+                  background: linear-gradient(135deg, #f59e0b, #d97706);
+                  padding: 3px 10px;
+                  border-radius: 6px;
+                  box-shadow: 0 2px 8px rgba(245,158,11,0.4);
+                  transition: all 0.3s ease;
+                  display: inline-block;
+                }
+                .time-highlight:hover {
+                  transform: scale(1.1) rotate(5deg);
+                  box-shadow: 0 4px 15px rgba(245,158,11,0.6);
+                  animation: pulse 1s infinite;
+                }
+                .highlight-shine {
+                  color: #fff;
+                  font-weight: 600;
+                  background: linear-gradient(135deg, #ec4899, #db2777);
+                  padding: 3px 10px;
+                  border-radius: 6px;
+                  box-shadow: 0 2px 8px rgba(236,72,153,0.4);
+                  transition: all 0.3s ease;
+                  display: inline-block;
+                  margin: 2px;
+                  position: relative;
+                  overflow: hidden;
+                }
+                .highlight-shine::before {
+                  content: '';
+                  position: absolute;
+                  top: 0;
+                  left: -100%;
+                  width: 100%;
+                  height: 100%;
+                  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+                  animation: shine 3s infinite;
+                }
+                .highlight-shine:hover {
+                  transform: translateY(-3px) scale(1.05);
+                  box-shadow: 0 6px 20px rgba(236,72,153,0.6);
+                }
+                .activity-highlight {
+                  color: #fff;
+                  font-weight: 600;
+                  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+                  padding: 3px 10px;
+                  border-radius: 6px;
+                  box-shadow: 0 2px 8px rgba(139,92,246,0.4);
+                  transition: all 0.3s ease;
+                  display: inline-block;
+                  margin: 2px;
+                }
+                .activity-highlight:hover {
+                  transform: translateY(-3px) scale(1.08);
+                  box-shadow: 0 6px 18px rgba(139,92,246,0.6);
+                  background: linear-gradient(135deg, #6366f1, #4f46e5);
+                }
+                @keyframes slideInLeft {
+                  from { opacity: 0; transform: translateX(-100px); }
+                  to { opacity: 1; transform: translateX(0); }
+                }
+                @keyframes slideInRight {
+                  from { opacity: 0; transform: translateX(100px); }
+                  to { opacity: 1; transform: translateX(0); }
+                }
+                @keyframes bounce {
+                  0%, 100% { transform: translateY(0); }
+                  50% { transform: translateY(-10px); }
+                }
+                @keyframes pulse {
+                  0%, 100% { transform: scale(1); }
+                  50% { transform: scale(1.1); }
+                }
+                @keyframes shine {
+                  0% { left: -100%; }
+                  100% { left: 100%; }
+                }
+                @media (max-width: 768px) {
+                  .about-paragraph {
+                    padding: 20px 20px 20px 60px;
+                    margin: 20px 0;
+                  }
+                  .emoji-icon {
+                    font-size: 28px;
+                    left: 15px;
+                  }
+                  .location-highlight, .skill-highlight, .time-highlight, .highlight-shine, .activity-highlight {
+                    font-size: 14px;
+                    padding: 2px 6px;
+                  }
+                }
+              </style>
+
+              <div class="adaptive-text about-enhanced" id="autoText">
+                <div class="about-paragraph slide-in-left">
+                  <span class="emoji-icon">📍</span>
+                  <p>
+                    Men <span class="location-highlight">Samarqand — Kattaqo'rg'on</span> shahrida yashayman. 
+                    <span class="skill-highlight">💻 Frontend</span> va <span class="skill-highlight">⚙️ Backend</span> bo'yicha mustahkam bilimga egaman.
+                    Veb dasturlash bilan shug'ullanishim <span class="time-highlight">⏰ 3 yil oldin</span> boshlandi va shu vaqt ichida doimiy o'rganib,
+                    <span class="highlight-shine">✨ yangi texnologiyalarni o'zlashtirdim</span>.
+                  </p>
+                </div>
+                <div class="about-paragraph slide-in-right">
+                  <span class="emoji-icon">🎨</span>
+                  <p>
+                    Men <span class="skill-highlight">📱 responsiv</span>, <span class="skill-highlight">👥 foydalanuvchi uchun qulay</span> va 
+                    <span class="skill-highlight">⚡ samarali</span> veb-saytlar hamda ilovalarni yarataman.
+                    Ishlash uslubim — <span class="highlight-shine">🔧 texnik jihatdan mustahkam</span>, 
+                    <span class="highlight-shine">🎭 dizayn jihatdan estetik</span> va 
+                    <span class="highlight-shine">🎯 foydalanuvchiga yo'naltirilgan</span> yechimlar taqdim etish.
+                  </p>
+                </div>
+                <div class="about-paragraph slide-in-left">
+                  <span class="emoji-icon">🚀</span>
+                  <p>
+                    Bo'sh vaqtlarda <span class="activity-highlight">📚 yangi texnologiyalarni o'rganaman</span>, 
+                    <span class="activity-highlight">🌟 open-source loyihalarga hissa qo'shaman</span>
+                    va <span class="activity-highlight">✍️ o'z blogimda ham bilimlarimni baham ko'raman</span>.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="about-highlights">
+              <div class="highlight"><i class="fas fa-graduation-cap"></i><div><h4>Talim</h4><p>Kompyuter fanlari</p></div></div>
+              <div class="highlight"><i class="fas fa-map-marker-alt"></i><div><h4>Manzil</h4><p>Markaziy Osiyo, O'zbekiston, Samarqand, Kattaqo'rg'on</p></div></div>
+              <div class="highlight"><i class="fas fa-briefcase"></i><div><h4>Tajriba</h4><p>2+ yil veb dasturlash</p></div></div>
+            </div>
+            <div class="about-actions" style="margin-top:14px">
+              <a class="about-btn" href="#" style="display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none"><span>CVni yuklab olish</span><i class="fas fa-download"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section skills">
+      <div class="container">
+        <h2 class="section-title">Ko'nikmalar va Tajriba</h2>
+        <div class="skills-content">
+          <div class="skills-grid">
+            <div class="skill-category"><h3>Frontend</h3><div class="skill-items">
+              <div class="skill-item"><i class="fab fa-html5"></i><span>HTML5</span><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+              <div class="skill-item"><i class="fab fa-css3-alt"></i><span>CSS3</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+              <div class="skill-item"><i class="fab fa-js-square"></i><span>JavaScript</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+            </div></div>
+            <div class="skill-category"><h3>Backend</h3><div class="skill-items">
+              <div class="skill-item"><i class="fab fa-node-js"></i><span>Node.js</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+              <div class="skill-item"><i class="fab fa-python"></i><span>Python</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+              <div class="skill-item"><i class="fas fa-server"></i><span>Express.js</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="project" class="section projects">
+      <div class="container">
+        <h2 class="section-title">Tanlangan loyihalar</h2>
+        <div class="projects-content">
+          <div class="projects-grid">
+            <div class="project-card"><div class="project-image"><img src="images/Cleveroad.jpg" alt="E-commerce loyihasi"></div><div class="project-info"><h3>E-commerce platforma</h3><p>React, Node.js va MongoDB asosida yaratilgan to'liq stack e-commerce yechim.</p></div></div>
+            <div class="project-card"><div class="project-image"><img src="images/Task manager app.jpg" alt="Vazifa boshqaruv ilovasi"></div><div class="project-info"><h3>Vazifa boshqaruv ilovasi</h3><p>Real vaqt yangilanishlari, drag-and-drop va jamoaviy hamkorlik imkoniyati.</p></div></div>
+            <div class="project-card"><div class="project-image"><img src="images/Weather Forecast Dashboard.jpg" alt="Ob-havo dashbord"></div><div class="project-info"><h3>Ob-havo dashbordi</h3><p>Joylashuvga qarab ob-havo taxminlari, xaritalar va tarixiy ma'lumotlar.</p></div></div>
+            <div class="project-card"><div class="project-image"><img src="images/Zyntrai.jpg" alt="Zyntra AI asoschisi "></div><div class="project-info"><h3>Shaxsiy Loyiha</h3><p>Interaktiv va zamonaviy portfolio sayti — animatsiyalar va foydalanuvchi bilan o'zaro aloqalar mavjud.</p></div></div>
+            <div class="project-card"><div class="project-image"><img src="images/WordPress dashboard design concept.jpg" alt="Blog platforma"></div><div class="project-info"><h3>Blog platforma</h3><p>Next.js, Prisma va PostgreSQL asosida CMS va SEO optimizatsiyalangan blog.</p></div></div>
+            <div class="project-card"><div class="project-image"><img src="images/Dashboard - Social Media Analytics.jpg" alt="Ijtimoiy media dashbordi"></div><div class="project-info"><h3>Ijtimoiy media dashboardi</h3><p>Analitika, postlarni rejalashtirish va ko'p platformalarni birlashtirish imkoniyati.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="container">
+        <h2 class="section-title">Bog'lanish</h2>
+        <div class="contact-content">
+          <div class="contact-info">
+            <div class="contact-item"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div class="contact-details"><h3>Email</h3><p>sbehruzbek1@gmail.com</p><a href="mailto:sbehruzbek1@gmail.com">Xat yuborish</a></div></div>
+            <div class="contact-item"><div class="contact-icon"><i class="fas fa-phone"></i></div><div class="contact-details"><h3>Telefon</h3><p>+998 93 861 50 11</p><a href="tel:+998938615011">Qo'ng'iroq qilish</a></div></div>
+            <div class="contact-item"><div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div><div class="contact-details"><h3>Manzil</h3><p>Markaziy Osiyo, O'zbekiston, Samarqand, Kattaqo'rg'on</p></div></div>
+            <div class="contact-item"><div class="contact-icon"><i class="fab fa-telegram-plane"></i></div><div class="contact-details"><h3>Telegram</h3><p>@cobratatef</p><a href="https://t.me/cobratatef" target="_blank">Xabar yuborish</a></div></div>
+            <div class="contact-item"><div class="contact-icon"><i class="fab fa-instagram"></i></div><div class="contact-details"><h3>Instagram</h3><p>@cobratatef</p><a href="https://instagram.com/cobratatef" target="_blank">Profilga o'tish</a></div></div>
+          </div>
+          <div class="contact-form">
+            <form id="contactForm">
+              <div class="form-group"><input type="text" id="name" name="name" required><label for="name">Ismingiz</label></div>
+              <div class="form-group"><input type="email" id="email" name="email" required><label for="email">Elektron pochta</label></div>
+              <div class="form-group"><input type="text" id="subject" name="subject" required><label for="subject">Mavzu</label></div>
+              <div class="form-group"><textarea id="message" name="message" rows="5" required></textarea><label for="message">Xabaringiz</label></div>
+              <button type="submit" class="submit-btn"><span>Xabar yuborish</span> <i class="fas fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">&copy; 2025 Sobirov Behruz Ilxmovich — Barcha huquqlar himoyalangan.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
